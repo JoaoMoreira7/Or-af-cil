@@ -54,7 +54,17 @@ routerAdd(
           }
 
           // Retorna a cobrança existente para evitar duplicidade de cobrança pendente
-          const meta = pendenteRec.get('metadados') || {}
+          // (metadados pode vir como Go slice cru do PocketBase — normaliza antes de ler)
+          let meta = {}
+          try {
+            const metaBruto = pendenteRec.get('metadados')
+            meta =
+              metaBruto && typeof metaBruto === 'object' && !Array.isArray(metaBruto)
+                ? metaBruto
+                : {}
+          } catch (_) {
+            meta = {}
+          }
           return e.json(200, {
             sucesso: true,
             reaproveitado: true,

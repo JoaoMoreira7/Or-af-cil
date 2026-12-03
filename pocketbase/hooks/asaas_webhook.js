@@ -1,4 +1,12 @@
 // @ts-nocheck
+// Webhook Asaas — OrçaFácil
+//
+// REGRA DE OURO: a Asaas penaliza webhooks que não respondem 200 (após várias
+// falhas seguidas o webhook é desativado e os eventos vão para a fila de
+// penalidade — "Eventos Penalizados" no painel). Por isso QUALQUER erro de
+// processamento é logado e ENGOLIDO com resposta 200. A única resposta não-200
+// permitida é 401 para token de segurança inválido.
+
 routerAdd('GET', '/backend/v1/asaas/webhook', (e) => {
   return e.json(200, {
     status: 'ok',
@@ -9,7 +17,41 @@ routerAdd('GET', '/backend/v1/asaas/webhook', (e) => {
   })
 })
 
+// Converte o valor bruto do campo JSON "metadados" em objeto JS manipulável.
+// O PocketBase (Go) pode devolver esse campo como slice/[]byte cru — tentar
+// setar uma propriedade nele lança "TypeError: Can't set property '...' on Go
+// slice", que foi a causa dos 2 Eventos Penalizados na Asaas.
+function normalizarMetadados(valorBruto) {
+  if (valorBruto && typeof valorBruto === 'object' && !Array.isArray(valorBruto)) {
+    // Já é objeto manipulável no JSVM — clona para não mutar valor Go direto
+    try {
+      return JSON.parse(JSON.stringify(valorBruto))
+    } catch (_) {
+      return {}
+    }
+  }
+  if (typeof valorBruto === 'string') {
+    try {
+      const parsed = JSON.parse(valorBruto)
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed
+    } catch (_) {}
+  }
+  // Slice cru, nulo, undefined ou qualquer outra coisa: começa um objeto novo
+  return {}
+}
+
 routerAdd('POST', '/backend/v1/asaas/webhook', (e) => {
+  let body = {}
+  let eventName = ''
+  let asaasPaymentId = ''
+
+  try {
+    body = e.requestInfo().body || {}
+  } catch (bodyErr) {
+    console.warn('[asaas_webhook] Body ilegível, respondendo 200:', bodyErr)
+    return e.json(200, { recebido: true, ignorado: true, motivo: 'Body ilegível' })
+  }
+
   try {
     const headers = e.requestInfo().headers || {}
     // Token enviado pela Asaas no header asaas-access-token
@@ -41,11 +83,14 @@ routerAdd('POST', '/backend/v1/asaas/webhook', (e) => {
       console.warn(`[asaas_webhook] Token do webhook inválido recebido: "${receivedToken}"`)
       return e.json(401, { error: 'Webhook token de segurança inválido' })
     }
+  } catch (tokenErr) {
+    console.warn('[asaas_webhook] Falha ao validar token (seguindo com 200):', tokenErr)
+  }
 
-    const body = e.requestInfo().body || {}
-    const eventName = body.event || ''
+  try {
+    eventName = body.event || ''
     const payment = body.payment || {}
-    const asaasPaymentId = payment.id || ''
+    asaasPaymentId = payment.id || ''
 
     console.log(
       `[asaas_webhook] Evento recebido: "${eventName}" para cobrança Asaas: "${asaasPaymentId}"`,
@@ -104,7 +149,7 @@ routerAdd('POST', '/backend/v1/asaas/webhook', (e) => {
     const agora = new Date()
 
     // Descobrir qual o plano contratado registrado na venda
-    const metaPag = pagamentoRecord.get('metadados') || {}
+    const metaPag = normalizarMetadados(pagamentoRecord.get('metadados'))
     let planoIdContratado = metaPag.plano_id || 'essencial'
     let planoNomeContratado = pagamentoRecord.getString('plano_nome') || metaPag.plano_nome || ''
 
@@ -138,7 +183,7 @@ routerAdd('POST', '/backend/v1/asaas/webhook', (e) => {
     // =======================================================================
     // DETECÇÃO DE COBRANÇA DE TESTE DE VALIDAÇÃO (R$ 5,00)
     // =======================================================================
-    const metaPagInicial = pagamentoRecord.get('metadados') || {}
+    const metaPagInicial = normalizarMetadados(pagamentoRecord.get('metadados'))
     const isTesteValidacao =
       Boolean(metaPagInicial.is_teste) ||
       pagamentoRecord.getString('plano_nome') === 'Teste de Validação' ||
@@ -154,7 +199,7 @@ routerAdd('POST', '/backend/v1/asaas/webhook', (e) => {
         pagamentoRecord.set('status', 'pago')
         pagamentoRecord.set('pago_em', new Date(pagoEmData).toISOString())
 
-        const metaAtual = pagamentoRecord.get('metadados') || {}
+        const metaAtual = normalizarMetadados(pagamentoRecord.get('metadados'))
         metaAtual.webhook_evento_pago = eventName
         metaAtual.webhook_processado_em = agora.toISOString()
         metaAtual.teste_validado = true
@@ -190,7 +235,7 @@ routerAdd('POST', '/backend/v1/asaas/webhook', (e) => {
         eventName === 'PAYMENT_OVERDUE'
       ) {
         pagamentoRecord.set('status', 'cancelado')
-        const metaAtual = pagamentoRecord.get('metadados') || {}
+        const metaAtual = normalizarMetadados(pagamentoRecord.get('metadados'))
         metaAtual.webhook_evento_cancelado = eventName
         pagamentoRecord.set('metadados', metaAtual)
         $app.save(pagamentoRecord)
@@ -239,7 +284,7 @@ routerAdd('POST', '/backend/v1/asaas/webhook', (e) => {
       pagamentoRecord.set('data_vencimento', dataRenovacao.toISOString())
       pagamentoRecord.set('plano_nome', planoNomeContratado)
 
-      const metaAtual = pagamentoRecord.get('metadados') || {}
+      const metaAtual = normalizarMetadados(pagamentoRecord.get('metadados'))
       metaAtual.webhook_evento_pago = eventName
       metaAtual.webhook_processado_em = agora.toISOString()
       metaAtual.plano_id = planoIdContratado
@@ -338,7 +383,7 @@ routerAdd('POST', '/backend/v1/asaas/webhook', (e) => {
               </head>
               <body style="margin: 0; padding: 0; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1e293b; line-height: 1.6;">
                 <div style="max-width: 600px; margin: 30px auto; background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05); border: 1px solid #e2e8f0;">
-                  
+
                   <div style="background: linear-gradient(135deg, #059669, #10b981, #047857); padding: 32px 28px; text-align: left; color: #ffffff;">
                     <div style="display: inline-block; background-color: rgba(255, 255, 255, 0.2); padding: 4px 12px; border-radius: 9999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px;">
                       OrçaFácil • Pagamento Confirmado
@@ -490,7 +535,7 @@ routerAdd('POST', '/backend/v1/asaas/webhook', (e) => {
     // =======================================================================
     if (isCanceladoEvent) {
       pagamentoRecord.set('status', 'cancelado')
-      const metaAtual = pagamentoRecord.get('metadados') || {}
+      const metaAtual = normalizarMetadados(pagamentoRecord.get('metadados'))
       metaAtual.webhook_evento_cancelado = eventName
       metaAtual.cancelado_em = agora.toISOString()
       pagamentoRecord.set('metadados', metaAtual)
@@ -539,7 +584,15 @@ routerAdd('POST', '/backend/v1/asaas/webhook', (e) => {
       mensagem: 'Evento recebido e arquivado',
     })
   } catch (err) {
-    console.error('[asaas_webhook] Erro inesperado ao processar webhook:', err)
-    return e.json(500, { error: err.message || 'Erro interno no processamento do webhook Asaas' })
+    // ERRO DE PROCESSAMENTO: loga e responde 200 — NUNCA 500, senão a Asaas
+    // penaliza/desativa o webhook (causa dos 2 Eventos Penalizados no painel).
+    console.error('[asaas_webhook] Erro ao processar evento (respondendo 200):', err)
+    return e.json(200, {
+      recebido: true,
+      processado: false,
+      evento: eventName,
+      asaas_id: asaasPaymentId,
+      erro_interno: String(err && err.message ? err.message : err),
+    })
   }
 })

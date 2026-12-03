@@ -96,7 +96,15 @@ routerAdd(
         const renovacao = new Date(pagoEmData)
         renovacao.setDate(renovacao.getDate() + 30)
 
-        const metaPag = pagamentoRecord.get('metadados') || {}
+        // metadados pode vir como Go slice cru do PocketBase — normaliza antes de ler
+        let metaPag = {}
+        try {
+          const metaBruto = pagamentoRecord.get('metadados')
+          metaPag =
+            metaBruto && typeof metaBruto === 'object' && !Array.isArray(metaBruto) ? metaBruto : {}
+        } catch (_) {
+          metaPag = {}
+        }
         const isTeste =
           Boolean(metaPag.is_teste) ||
           pagamentoRecord.getString('plano_nome') === 'Teste de Validação' ||
