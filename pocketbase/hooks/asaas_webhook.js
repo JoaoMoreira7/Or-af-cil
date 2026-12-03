@@ -17,30 +17,35 @@ routerAdd('GET', '/backend/v1/asaas/webhook', (e) => {
   })
 })
 
-// Converte o valor bruto do campo JSON "metadados" em objeto JS manipulável.
-// O PocketBase (Go) pode devolver esse campo como slice/[]byte cru — tentar
-// setar uma propriedade nele lança "TypeError: Can't set property '...' on Go
-// slice", que foi a causa dos 2 Eventos Penalizados na Asaas.
-function normalizarMetadados(valorBruto) {
-  if (valorBruto && typeof valorBruto === 'object' && !Array.isArray(valorBruto)) {
-    // Já é objeto manipulável no JSVM — clona para não mutar valor Go direto
-    try {
-      return JSON.parse(JSON.stringify(valorBruto))
-    } catch (_) {
-      return {}
-    }
-  }
-  if (typeof valorBruto === 'string') {
-    try {
-      const parsed = JSON.parse(valorBruto)
-      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed
-    } catch (_) {}
-  }
-  // Slice cru, nulo, undefined ou qualquer outra coisa: começa um objeto novo
-  return {}
-}
-
 routerAdd('POST', '/backend/v1/asaas/webhook', (e) => {
+  // ATENÇÃO (JSVM): funções declaradas no topo do arquivo NÃO são visíveis
+  // dentro de callbacks de hook — a callback roda em um pool de VM separado e
+  // qualquer referência a uma declaração top-level lança ReferenceError no
+  // deploy ("Hook scoping error"). Por isso a normalização vive AQUI DENTRO.
+  //
+  // Converte o valor bruto do campo JSON "metadados" em objeto JS manipulável.
+  // O PocketBase (Go) pode devolver esse campo como slice/[]byte cru — tentar
+  // setar uma propriedade nele lança "TypeError: Can't set property '...' on Go
+  // slice", que foi a causa dos 2 Eventos Penalizados na Asaas.
+  function normalizarMetadados(valorBruto) {
+    if (valorBruto && typeof valorBruto === 'object' && !Array.isArray(valorBruto)) {
+      // Já é objeto manipulável no JSVM — clona para não mutar valor Go direto
+      try {
+        return JSON.parse(JSON.stringify(valorBruto))
+      } catch (_) {
+        return {}
+      }
+    }
+    if (typeof valorBruto === 'string') {
+      try {
+        const parsed = JSON.parse(valorBruto)
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed
+      } catch (_) {}
+    }
+    // Slice cru, nulo, undefined ou qualquer outra coisa: começa um objeto novo
+    return {}
+  }
+
   let body = {}
   let eventName = ''
   let asaasPaymentId = ''

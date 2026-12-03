@@ -19,7 +19,10 @@ routerAdd(
         })
       }
 
-      const asaasPaymentId = e.requestInfo().pathParams.id
+      // PocketBase v0.23+: path params são lidos com e.request.pathValue('id'),
+      // correspondendo ao '{id}' declarado na rota. requestInfo().pathParams NÃO
+      // existe no JSVM e lançava TypeError em toda chamada desta rota.
+      const asaasPaymentId = (e.request && e.request.pathValue('id')) || ''
       if (!asaasPaymentId) {
         return e.json(400, { error: 'ID da cobrança Asaas não fornecido' })
       }
