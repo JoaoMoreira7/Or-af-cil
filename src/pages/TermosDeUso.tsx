@@ -108,7 +108,7 @@ export default function TermosDeUso() {
             <p className="mb-3">
               A plataforma {COMPANY_LEGAL.nomeFantasia} opera no modelo de assinatura mensal com uma
               escada de três planos oficiais, estruturados com valores fixos de{' '}
-              <strong>R$ 49,90/mês</strong> (Plano Essencial), <strong>R$ 64,90/mês</strong> (Plano
+              <strong>R$ 39,90/mês</strong> (Plano Essencial), <strong>R$ 59,90/mês</strong> (Plano
               Profissional) e <strong>R$ 79,90/mês</strong> (Plano Premium), atendendo desde o
               prestador autônomo individual até operações consolidadas com múltiplos membros de
               equipe:
@@ -148,7 +148,7 @@ export default function TermosDeUso() {
               <strong>7 dias de teste grátis</strong> a contar da criação da conta, sem necessidade
               de cadastro prévio de cartão de crédito. Após o término do período de teste, a
               continuidade do acesso aos módulos do sistema requer a assinatura ativa de um dos três
-              planos (Essencial a R$ 49,90, Profissional a R$ 64,90 ou Premium a R$ 79,90).
+              planos (Essencial a R$ 39,90, Profissional a R$ 59,90 ou Premium a R$ 79,90).
             </p>
             <p className="text-xs text-slate-600 leading-relaxed">
               O processamento financeiro é realizado de forma segura via cobrança instantânea{' '}

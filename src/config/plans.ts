@@ -2,8 +2,8 @@
  * CONFIGURAÇÃO CENTRAL DOS PLANOS — ORÇAFÁCIL
  *
  * Estrutura oficial da escada de 3 planos definida pelo usuário:
- * 1. Essencial (R$ 49,90/mês) — Entrada
- * 2. Profissional (R$ 64,90/mês) — Melhor custo-benefício (Mais escolhido)
+ * 1. Essencial (R$ 39,90/mês) — Entrada
+ * 2. Profissional (R$ 59,90/mês) — Melhor custo-benefício (Mais escolhido)
  * 3. Premium (R$ 79,90/mês) — Completo
  *
  * Slogan oficial: "Feito para quem vive de serviço"
@@ -35,9 +35,9 @@ export const PLANOS_LISTA: PlanoConfig[] = [
   {
     id: 'essencial',
     nome: 'Essencial',
-    precoMensal: 49.9,
-    precoFormatado: 'R$ 49,90',
-    precoMensalExtenso: 'R$ 49,90/mês',
+    precoMensal: 39.9,
+    precoFormatado: 'R$ 39,90',
+    precoMensalExtenso: 'R$ 39,90/mês',
     periodoMes: '/mês',
     posicionamento: 'Entrada',
     descricaoCurta: 'O núcleo completo para emitir propostas rápidas e organizar seus clientes.',
@@ -55,9 +55,9 @@ export const PLANOS_LISTA: PlanoConfig[] = [
   {
     id: 'profissional',
     nome: 'Profissional',
-    precoMensal: 64.9,
-    precoFormatado: 'R$ 64,90',
-    precoMensalExtenso: 'R$ 64,90/mês',
+    precoMensal: 59.9,
+    precoFormatado: 'R$ 59,90',
+    precoMensalExtenso: 'R$ 59,90/mês',
     periodoMes: '/mês',
     posicionamento: 'Melhor custo-benefício',
     badgeDestaque: 'Mais escolhido',

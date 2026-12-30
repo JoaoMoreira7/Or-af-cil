@@ -4,8 +4,8 @@
  * PONTO CENTRAL DE PROCESSAMENTO DE COBRANÇAS E ASSINATURAS DO SISTEMA.
  *
  * Integração oficial em PRODUÇÃO com o gateway ASAAS para os 3 PLANOS:
- * - Essencial: R$ 49,90/mês
- * - Profissional: R$ 64,90/mês
+ * - Essencial: R$ 39,90/mês
+ * - Profissional: R$ 59,90/mês
  * - Premium: R$ 79,90/mês
  *
  * - PIX Dinâmico com geração automática de Customer, Cobrança por plano, QR Code Base64 e Copia-e-Cola
@@ -105,7 +105,7 @@ export const gatewayPagamentoService = {
 
   /**
    * Cria uma cobrança PIX real na Asaas através do endpoint de backend seguro em pb_hooks.
-   * Cria o cliente na Asaas, a cobrança do plano escolhido (49,90 / 64,90 / 79,90),
+   * Cria o cliente na Asaas, a cobrança do plano escolhido (39,90 / 59,90 / 79,90),
    * busca o QR Code e grava o pagamento como 'pendente'.
    */
   async criarPixAsaas(params?: {
@@ -181,7 +181,7 @@ export const gatewayPagamentoService = {
 
   /**
    * Processa a contratação/renovação de uma assinatura do plano escolhido
-   * (Essencial R$ 49,90, Profissional R$ 64,90, Premium R$ 79,90)
+   * (Essencial R$ 39,90, Profissional R$ 59,90, Premium R$ 79,90)
    *
    * Para PIX no modo real: chama a API Asaas e retorna os dados reais de QR Code.
    * Para Cartão / Boleto ou modo simulado: executa o registro correspondente.
