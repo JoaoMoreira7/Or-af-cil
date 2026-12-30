@@ -583,7 +583,7 @@ export default function Admin() {
             </span>
           </div>
           <p className="text-xs text-slate-400 leading-relaxed max-w-2xl">
-            O sistema opera com a escada de 3 planos: Essencial (R$ 49,90), Profissional (R$ 64,90)
+            O sistema opera com a escada de 3 planos: Essencial (R$ 39,90), Profissional (R$ 59,90)
             e Premium (R$ 79,90) via gateway oficial Asaas. O cron job automático dispara e-mails de
             alerta com os 3 planos aos usuários com 2 dias de teste restantes.
           </p>

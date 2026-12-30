@@ -39,14 +39,14 @@ routerAdd(
       const telefone = (body.telefone || '').replace(/\D/g, '')
 
       // Mapeamento dos 3 planos com preços oficiais definidos pelo usuário
-      // Essencial: R$ 49,90 | Profissional: R$ 64,90 | Premium: R$ 79,90
+      // Essencial: R$ 39,90 | Profissional: R$ 59,90 | Premium: R$ 79,90
       const planosPrecos = {
-        essencial: { id: 'essencial', nome: 'Essencial', valor: 49.9 },
-        profissional: { id: 'profissional', nome: 'Profissional', valor: 64.9 },
+        essencial: { id: 'essencial', nome: 'Essencial', valor: 39.9 },
+        profissional: { id: 'profissional', nome: 'Profissional', valor: 59.9 },
         premium: { id: 'premium', nome: 'Premium', valor: 79.9 },
         // Compatibilidade legada
-        starter: { id: 'essencial', nome: 'Essencial', valor: 49.9 },
-        pro: { id: 'profissional', nome: 'Profissional', valor: 64.9 },
+        starter: { id: 'essencial', nome: 'Essencial', valor: 39.9 },
+        pro: { id: 'profissional', nome: 'Profissional', valor: 59.9 },
       }
 
       const planoSolicitado = String(body.plano || body.plano_id || 'essencial')

@@ -458,8 +458,9 @@ export const Planos: React.FC = () => {
           </div>
         </div>
 
-        {/* FERRAMENTAS DO AVALIADOR / SIMULADOR DE FIM DE TESTE */}
-        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-emerald-200/60">
+        {/* FERRAMENTAS DO AVALIADOR / SIMULADOR DE FIM DE TESTE (somente admin) */}
+        {user?.admin && (
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-emerald-200/60">
           <button
             type="button"
             disabled={loadingSub}
@@ -494,7 +495,8 @@ export const Planos: React.FC = () => {
             <RefreshCw className="w-3.5 h-3.5 text-slate-500" />
             Restaurar 3 dias (Demo)
           </button>
-        </div>
+          </div>
+        )}
       </div>
 
       {/* CARD DE STATUS ATUAL DA CONTA */}
@@ -785,9 +787,9 @@ export const Planos: React.FC = () => {
             <thead>
               <tr className="border-b border-slate-200 text-slate-500 uppercase text-[10px] tracking-wider">
                 <th className="py-3 px-3">Funcionalidade</th>
-                <th className="py-3 px-3 text-center">Essencial (R$ 49,90)</th>
+                <th className="py-3 px-3 text-center">Essencial (R$ 39,90)</th>
                 <th className="py-3 px-3 text-center bg-blue-50/70 text-blue-900 font-bold rounded-t-lg">
-                  Profissional (R$ 64,90)
+                  Profissional (R$ 59,90)
                 </th>
                 <th className="py-3 px-3 text-center">Premium (R$ 79,90)</th>
               </tr>

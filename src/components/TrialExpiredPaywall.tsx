@@ -3,11 +3,13 @@ import { useNavigate } from 'react-router-dom'
 import { Lock, ArrowRight, CheckCircle2, Sparkles, RefreshCw, Star } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useSubscription } from '@/contexts/SubscriptionContext'
+import { useAuth } from '@/contexts/AuthContext'
 import { PLANOS_LISTA } from '@/config/plans'
 
 export const TrialExpiredPaywall: React.FC = () => {
   const navigate = useNavigate()
   const { restaurarTeste, loading } = useSubscription()
+  const { user } = useAuth()
 
   return (
     <div className="min-h-[75vh] flex items-center justify-center p-4">
@@ -118,8 +120,9 @@ export const TrialExpiredPaywall: React.FC = () => {
             <ArrowRight className="w-5 h-5 ml-2" />
           </Button>
 
-          {/* Botão de restauração discreto de demonstração */}
-          <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          {/* Botão de restauração de demonstração (somente admin) */}
+          {user?.admin && (
+            <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
             <span className="flex items-center gap-1.5 text-amber-700 font-medium">
               <Sparkles className="w-4 h-4 text-amber-600" />
               Ambiente de demonstração e homologação
@@ -135,7 +138,8 @@ export const TrialExpiredPaywall: React.FC = () => {
               <RefreshCw className="w-3.5 h-3.5" />
               Restaurar teste grátis (Modo demo)
             </button>
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

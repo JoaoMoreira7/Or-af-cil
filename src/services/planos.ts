@@ -265,8 +265,10 @@ export const planosService = {
               ultimoSucessoPorUser.set(userId, { plano: res, timestamp: Date.now() })
               return res
             } catch {
-              ultimoSucessoPorUser.set(userId, { plano: planoExistente, timestamp: Date.now() })
-              return planoExistente
+              // Sem permissão para gravar: trata como expirado localmente (o teste acabou)
+              const expirado = { ...planoExistente, status: 'expirado' } as PlanoAssinatura
+              ultimoSucessoPorUser.set(userId, { plano: expirado, timestamp: Date.now() })
+              return expirado
             }
           }
         }
