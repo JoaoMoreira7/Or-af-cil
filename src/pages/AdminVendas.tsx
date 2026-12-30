@@ -308,7 +308,7 @@ export default function AdminVendas() {
             </Badge>
           </div>
           <p className="text-sm text-slate-500 mt-1">
-            Gestão financeira da escada de 3 planos (Essencial R$ 49,90 · Profissional R$ 64,90 ·
+            Gestão financeira da escada de 3 planos (Essencial R$ 39,90 · Profissional R$ 59,90 ·
             Premium R$ 79,90). Controle de vendas reais Asaas, receita mensal recorrente ponderada
             por plano e ações manuais de liberação/cancelamento.
           </p>

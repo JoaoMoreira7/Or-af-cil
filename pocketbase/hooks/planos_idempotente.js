@@ -98,6 +98,47 @@ routerAdd(
         targetUserId = authUser.id
       }
 
+      // SEGURANÇA: usuário comum NUNCA altera o próprio plano por aqui.
+      // Plano pago só é ativado pelo webhook/consulta da Asaas (servidor) ou pelo admin.
+      // Usuário comum pode apenas receber o teste grátis de 7 dias, uma única vez.
+      if (!isSuperuserOrAdmin) {
+        let existente = null;
+        try {
+          existente = $app.findFirstRecordByData(
+            "planos",
+            "user_id",
+            targetUserId,
+          );
+        } catch (_) {
+          existente = null;
+        }
+        if (existente) {
+          return e.json(200, existente);
+        }
+        const colTrial = $app.findCollectionByNameOrId("planos");
+        const trial = new Record(colTrial);
+        const fimTrial = new Date();
+        fimTrial.setDate(fimTrial.getDate() + 7);
+        trial.set("user_id", targetUserId);
+        trial.set("plano", "essencial");
+        trial.set("status", "trial");
+        trial.set("trial_ate", fimTrial.toISOString());
+        trial.set("aviso_teste_enviado", false);
+        try {
+          $app.save(trial);
+          return e.json(200, trial);
+        } catch (trialErr) {
+          try {
+            return e.json(
+              200,
+              $app.findFirstRecordByData("planos", "user_id", targetUserId),
+            );
+          } catch (_) {
+            throw trialErr;
+          }
+        }
+      }
+
       const planoRecebido = String(body.plano || 'essencial')
       const statusRecebido = String(body.status || 'trial')
       const renovacaoRecebida = body.renovacao_em ? String(body.renovacao_em) : ''

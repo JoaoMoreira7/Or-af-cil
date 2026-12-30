@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /configuracoes
+
+Sitemap: https://orcafacil.jmsistemas.app.br/sitemap.xml

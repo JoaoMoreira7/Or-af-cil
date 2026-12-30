@@ -176,7 +176,7 @@ routerAdd('POST', '/backend/v1/asaas/webhook', (e) => {
     let planoNomeContratado = pagamentoRecord.getString('plano_nome') || metaPag.plano_nome || ''
 
     // Se não estiver preenchido no metadados, infere pelo valor do pagamento ou descrição
-    const valorPagoNum = Number(payment.value) || Number(pagamentoRecord.get('valor')) || 49.9
+    const valorPagoNum = Number(payment.value) || Number(pagamentoRecord.get('valor')) || 39.9
     if (!planoNomeContratado) {
       if (valorPagoNum >= 75) {
         planoIdContratado = 'premium'

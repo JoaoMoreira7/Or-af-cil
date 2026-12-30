@@ -111,7 +111,7 @@ cronAdd('aviso_fim_teste', '0 9 * * *', () => {
                     <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #0f172a;">Plano Essencial</h3>
                   </div>
                   <div style="text-align: right;">
-                    <span style="font-size: 18px; font-weight: 800; color: #0f172a;">R$ 49,90</span><span style="font-size: 12px; color: #64748b;">/mês</span>
+                    <span style="font-size: 18px; font-weight: 800; color: #0f172a;">R$ 39,90</span><span style="font-size: 12px; color: #64748b;">/mês</span>
                   </div>
                 </div>
                 <p style="margin: 0; font-size: 13px; color: #64748b;">Núcleo do produto: orçamentos básicos ilimitados, clientes, IA e gastos por voz, dashboard.</p>
@@ -125,7 +125,7 @@ cronAdd('aviso_fim_teste', '0 9 * * *', () => {
                 <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
                   <h3 style="margin: 0; font-size: 18px; font-weight: 800; color: #1e3a8a;">Plano Profissional</h3>
                   <div style="text-align: right;">
-                    <span style="font-size: 20px; font-weight: 800; color: #1e3a8a;">R$ 64,90</span><span style="font-size: 12px; color: #1e40af;">/mês</span>
+                    <span style="font-size: 20px; font-weight: 800; color: #1e3a8a;">R$ 59,90</span><span style="font-size: 12px; color: #1e40af;">/mês</span>
                   </div>
                 </div>
                 <p style="margin: 0; font-size: 13px; color: #1e3a8a; font-weight: 500;">
