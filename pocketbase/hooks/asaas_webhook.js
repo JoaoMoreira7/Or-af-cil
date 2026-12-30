@@ -57,6 +57,10 @@ routerAdd('POST', '/backend/v1/asaas/webhook', (e) => {
     return e.json(200, { recebido: true, ignorado: true, motivo: 'Body ilegível' })
   }
 
+  // VALIDAÇÃO DE TOKEN OBRIGATÓRIA (falha fechada): sem token esperado
+  // configurado, ou com token diferente, a requisição é rejeitada e NENHUM
+  // pagamento é ativado. Valores de segredo nunca vão para log ou resposta.
+  let rejeicaoToken = null
   try {
     const headers = e.requestInfo().headers || {}
     // Token enviado pela Asaas no header asaas-access-token
@@ -84,12 +88,25 @@ routerAdd('POST', '/backend/v1/asaas/webhook', (e) => {
       expectedToken = ($os.getenv('ASAAS_WEBHOOK_TOKEN') || '').trim()
     }
 
-    if (expectedToken && receivedToken && receivedToken !== expectedToken) {
-      console.warn(`[asaas_webhook] Token do webhook inválido recebido: "${receivedToken}"`)
-      return e.json(401, { error: 'Webhook token de segurança inválido' })
+    if (!expectedToken) {
+      console.error(
+        '[asaas_webhook] Token esperado do webhook não configurado — requisição rejeitada.',
+      )
+      rejeicaoToken = {
+        status: 500,
+        body: { error: 'Validação do webhook indisponível: token não configurado' },
+      }
+    } else if (!receivedToken || receivedToken !== expectedToken) {
+      console.warn('[asaas_webhook] Token do webhook ausente ou inválido — requisição rejeitada.')
+      rejeicaoToken = { status: 401, body: { error: 'Webhook token de segurança inválido' } }
     }
   } catch (tokenErr) {
-    console.warn('[asaas_webhook] Falha ao validar token (seguindo com 200):', tokenErr)
+    console.error('[asaas_webhook] Falha ao validar token — requisição rejeitada (500).')
+    rejeicaoToken = { status: 500, body: { error: 'Falha ao validar token do webhook' } }
+  }
+
+  if (rejeicaoToken) {
+    return e.json(rejeicaoToken.status, rejeicaoToken.body)
   }
 
   try {

@@ -143,6 +143,27 @@ routerAdd(
       // Segundo documentação Asaas (https://docs.asaas.com/reference/atualizar-webhook-existente):
       // - interrupted: false (reativa fila de sincronização)
       // - enabled: true (garante webhook ativo)
+      // Token de autenticação dos webhooks: mesma fonte usada pelo asaas_webhook.js
+      // (registro 'asaas_webhook_token' em configuracoes_sistema, com fallback no
+      // segredo de ambiente ASAAS_WEBHOOK_TOKEN). Nunca é logado nem devolvido.
+      let webhookToken = ''
+      try {
+        const tokenRecs = $app.findRecordsByFilter(
+          'configuracoes_sistema',
+          "chave = 'asaas_webhook_token'",
+          '-created',
+          1,
+          0,
+        )
+        if (tokenRecs.length > 0 && tokenRecs[0].getString('valor')) {
+          webhookToken = tokenRecs[0].getString('valor').trim()
+        }
+      } catch (_) {}
+
+      if (!webhookToken) {
+        webhookToken = ($os.getenv('ASAAS_WEBHOOK_TOKEN') || '').trim()
+      }
+
       let resPut = null
       try {
         const putPayload = {
