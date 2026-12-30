@@ -1,0 +1,15 @@
+S=[
+("s1",["Era uma vez um pastor muito bondoso, que cuidava de cem ovelhinhas.","Ele conhecia cada uma delas pelo nome.","Tinha a Nuvem, que adorava dormir.","Tinha o Pipoca, que vivia pulando.","E tinha a Estrelinha, a menor de todas."]),
+("s2",["Todas as manhãs, o pastor levava o rebanho para comer capim verdinho e beber água fresca.","E Estrelinha, muito curiosa, parava para olhar tudo: as flores, as pedras e as nuvens."]),
+("s3",["Um dia, uma borboleta azul voou bem pertinho dela.","Que linda! Será que ela quer brincar comigo? Pensou Estrelinha.","E lá foi ela, atrás da borboleta.","Um passinho, mais um passinho, e mais um."]),
+("s4",["Quando a borboleta voou para longe, Estrelinha olhou para os lados.","Cadê o pastor? Cadê os meus amigos?","O sol estava indo embora, e ela não sabia o caminho de volta.","Estrelinha ficou com medo e chamou baixinho pelo pastor."]),
+("s5",["Enquanto isso, o pastor contava as ovelhas, uma por uma.","Noventa e sete, noventa e oito, noventa e nove.","Faltava uma! Faltava a Estrelinha!"]),
+("s6",["Alguém poderia dizer: são tantas ovelhas, uma só não faz falta.","Mas, para o pastor, fazia muita falta. Ele amava cada uma delas.","Então ele deixou as noventa e nove juntas, pegou o cajado e a lanterna, e saiu para procurar."]),
+("s7",["Ele subiu montanhas, atravessou o riacho e procurou atrás das pedras.","Estrelinha! Estrelinha! Onde você está?","Estava frio e escuro, mas o pastor não desistiu."]),
+("s8",["De repente, ele ouviu um som bem fraquinho.","Era ela! Estrelinha estava presa entre os arbustos, tremendo de frio."]),
+("s9",["O pastor não ficou bravo e não brigou com ela.","Ele a soltou com cuidado, deu um abraço bem forte e a colocou nos ombros.","Pronto, Estrelinha. Agora você está segura."]),
+("s10",["Quando chegaram em casa, o pastor chamou os amigos e os vizinhos.","Venham comemorar comigo! Encontrei a minha ovelhinha que estava perdida!","E foi uma festa cheia de alegria."]),
+("s11",["Foi Jesus quem contou essa história.","Ele queria nos ensinar que Deus é como esse bom pastor.","Deus conhece você pelo nome, cuida de você e nunca deixa de amar você."]),
+("s12",["Se um dia você se sentir sozinho ou com medo, lembre-se: você é muito importante para Deus.","E você também pode cuidar de quem está triste.","Quem você vai abraçar hoje?"]),
+("s13",["Essa história está na Bíblia, no Evangelho de Lucas, capítulo quinze.","Até a próxima história!"]),
+]
